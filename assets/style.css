@@ -138,9 +138,6 @@ body.on-light{background:var(--bg)}
 .fx-t2{color:var(--text);font-weight:400}
 .fx-t3{color:#fff;font-weight:800}
 
-/* 바로가기 버튼 (1474,37) */
-.fx-nav{left:1474px;top:37px;display:flex;gap:8px}
-
 /* 특기 사항 목록 (75,139) — 항목 간격 94px */
 .fx-spec{left:75px;top:139px;display:flex;flex-direction:column;gap:28px}
 .spec-item{display:flex;align-items:flex-start;gap:18px;width:280px;height:66px;
@@ -165,8 +162,8 @@ body.on-light{background:var(--bg)}
 .fx-panel h3{margin:8px 0;font-size:16px;font-weight:800;line-height:19px}
 .fx-panel .spec-detail{font-size:12px;line-height:14px}
 
-/* 영상 (1250,126) 570x325 */
-.fx-screen{left:1250px;top:126px;width:570px;height:325px;overflow:hidden;
+/* 영상 (1250,40) 570x325 */
+.fx-screen{left:1250px;top:40px;width:570px;height:325px;overflow:hidden;
   border:4px solid var(--accent);border-radius:8px;background:#000}
 .screen{position:absolute;inset:0;overflow:hidden;background:var(--screen)}
 .screen-media{position:absolute;inset:0;display:block;overflow:hidden}
@@ -187,9 +184,25 @@ body.on-light{background:var(--bg)}
 .nav-label .ico{width:15px;height:15px;color:var(--accent)}
 .nav-label:hover{border-color:var(--accent);color:var(--accent)}
 
-/* 영상 아래 선 (1250,471) + 화살표 (1757,460)(1788,460) */
-.fx-rail{left:1250px;top:471px;width:500px;height:1px;background:var(--line)}
-.fx-arrows{left:1757px;top:460px;display:flex;gap:6px}
+/* 영상 아래 선 (1250,385) + 화살표 (1757,374)(1788,374) */
+.fx-rail{left:1250px;top:385px;width:500px;height:1px;background:var(--line)}
+.fx-arrows{left:1757px;top:374px;display:flex;gap:6px}
+
+/* 최신 소식 (1285,405) 350 — 붓통 왼쪽 빈자리. 프로젝트를 최신순으로 한 줄씩 */
+.fx-news{left:1285px;top:405px;width:350px}
+.fx-news-title{display:flex;align-items:center;gap:14px;margin:0 0 14px;
+  color:var(--text);font-size:20px;font-weight:800;line-height:1.2}
+.fx-news-title:after{content:"";flex:1;height:1px;background:var(--line-2)}
+.fx-news-list{margin:0;padding:0;list-style:none}
+.fx-news-list a{display:flex;align-items:center;gap:10px;padding:9px 0;
+  border-bottom:1px solid var(--line);color:var(--read);font-size:15px;line-height:1.3;
+  transition:color .15s ease}
+.fx-news-list a:hover{color:var(--accent)}
+.fx-news-chip{flex:0 0 auto;padding:3px 8px;border:1px solid var(--line-2);border-radius:999px;
+  color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.04em}
+.fx-news-text{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fx-news-text b{color:var(--text);font-weight:800}
+.fx-news-list a:hover .fx-news-text b{color:var(--accent)}
 .arrow{display:grid;place-items:center;width:25px;height:25px;padding:0;
   border:1px solid var(--line-2);border-radius:50%;background:transparent;
   cursor:pointer;color:var(--text);transition:border-color .15s ease,color .15s ease}
@@ -202,21 +215,21 @@ body.on-light{background:var(--bg)}
 .fx-mask{left:0;top:862px;width:1905px;height:80px;background:var(--light-bg)}
 /* 그림 두 장 + 바닥 선 */
 /* 초상화 — 누르면 이력서로 */
-.fx-portrait{left:561px;top:56px;width:780px;display:block;cursor:pointer}
+.fx-portrait{left:486px;top:56px;width:780px;display:block;cursor:pointer}
 .fx-portrait img{display:block;width:100%;height:auto;
   transition:filter .15s ease,transform .15s ease}
 .fx-portrait:hover img{filter:brightness(1.06)}
 .fx-brush{left:1460px;top:487px;width:360px;height:auto}
+/* 초상화 곁 바로가기 상자 — 자기소개서(485,600) · 이력서(988,470), 둘 다 210 폭. 초상화를 옮기면 같이 옮길 것.
+   사진 위에서도 눈에 띄게 하늘색으로 채운다(아이콘 없음) */
+.fx-go{display:block;width:210px;padding:14px 0;text-align:center;border:0;border-radius:2px;
+  background:var(--accent);color:var(--accent-ink);
+  font-size:30px;font-weight:800;line-height:1;white-space:nowrap;
+  transition:background .15s ease,color .15s ease}
+.fx-go:hover{background:#fff;color:var(--accent-ink)}
+.fx-go-cover{left:485px;top:600px}
+.fx-go-resume{left:988px;top:470px}
 .fx-ground{left:0;top:862px;width:1905px;height:4px;background:var(--accent)}
-
-/* 알약 버튼 */
-.frame-pill{display:flex;align-items:center;gap:12px;padding:12px 18px;
-  border:1px solid var(--line-2);border-radius:999px;background:transparent;color:var(--text);
-  font-size:12px;font-weight:700;letter-spacing:.06em;line-height:1;white-space:nowrap;
-  transition:border-color .15s ease,background .15s ease,color .15s ease}
-.frame-pill .ico{order:2;width:15px;height:15px;color:var(--accent)}
-.frame-pill:hover{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
-.frame-pill:hover .ico{color:var(--accent-ink)}
 
 /* 도트 아이콘 — 칸마다 선을 두르면 형체가 뭉개지므로 stroke 를 끈다 */
 .pixel{display:block;width:66px;height:auto;shape-rendering:crispEdges}
@@ -246,8 +259,8 @@ body.on-light{background:var(--bg)}
   .fx-head{flex-wrap:wrap;gap:8px 12px}
   .fx-head .ico{width:42px;height:42px}
   .fx-head p{font-size:24px}
-  .fx-nav{flex-wrap:wrap}
-  .frame-pill{flex:1 1 30%;justify-content:center}
+  .fx-go{width:auto;font-size:18px;padding:12px 18px}
+  .fx-news{width:100%}
   .fx-screen{width:100%;height:auto;aspect-ratio:570/325;border-width:2px}
   .fx-rail{display:none}
   .fx-arrows{align-self:flex-end}
@@ -321,7 +334,7 @@ iframe.pj-player{pointer-events:none}
 .pj-thumbs{flex:1 1 auto;min-width:0;display:flex;gap:8px;overflow-x:auto;padding:1px 1px 4px;
   scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .pj-thumbs::-webkit-scrollbar{display:none}
-.pj-thumb{flex:0 0 auto;width:clamp(42px,4.6vw,72px);aspect-ratio:165/182;padding:0;overflow:hidden;
+.pj-thumb{position:relative;flex:0 0 auto;width:clamp(42px,4.6vw,72px);aspect-ratio:165/182;padding:0;overflow:hidden;
   border:1px solid var(--line-2);border-radius:3px;background:var(--screen);cursor:pointer;
   line-height:0;transition:border-color .15s ease}
 .pj-thumb:hover{border-color:var(--accent)}
@@ -485,12 +498,16 @@ iframe.pj-player{pointer-events:none}
 
 /* 제안 목록 — 한 줄이 제안서 하나. 글이 달린 줄만 누를 수 있다 */
 .pp-lead{margin:0 0 clamp(14px,1.8vw,22px);color:var(--read);font-size:var(--fs-body)}
+/* 제안서 줄 사이에 끼운 설명 글 — 목록과 위아래 간격 */
+.pp-text{margin:0 0 clamp(12px,1.6vw,18px)}
+.pp-list+.pp-text{margin-top:clamp(14px,1.8vw,22px)}
+.pp-text>*:last-child{margin-bottom:0}
 .pp-list{display:grid;gap:8px;margin:0;padding:0;list-style:none;max-width:none}
 .pp-item{display:flex;align-items:center;gap:12px;width:100%;
   padding:13px 16px;border:1px solid var(--line);border-radius:var(--radius);
   background:transparent;color:var(--read);font-size:var(--fs-body);text-align:left}
 .pp-item .pp-name{flex:1 1 auto;min-width:0}
-.pp-item .ico{flex:0 0 auto;width:15px;height:15px;color:var(--accent)}
+.pp-item .ico{flex:0 0 auto;width:18px;height:18px;color:var(--accent)}
 /* 상태 칩 */
 .pp-state{flex:0 0 auto;padding:4px 10px;border:1px solid var(--line-2);border-radius:2px;
   font-size:var(--fs-label);font-weight:700;letter-spacing:var(--ls);color:var(--dim)}
@@ -507,11 +524,6 @@ body.pp-open{overflow:hidden}
   padding:clamp(16px,4vw,48px);background:rgba(12,14,17,.74);
   -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .pp-modal[hidden]{display:none}
-/* 마우스를 올려 둘러보는 동안은 덮개를 옅게 두고 목록을 계속 쓸 수 있게 한다.
-   누르면(.is-pinned) 덮개가 진해지고 창만 남는다 */
-.pp-modal:not(.is-pinned){background:rgba(12,14,17,.46);pointer-events:none}
-.pp-modal:not(.is-pinned) .pp-sheet{pointer-events:auto}
-.pp-modal:not(.is-pinned) .pp-close{display:none}
 .pp-sheet{position:relative;width:min(760px,100%);max-height:84vh;overflow:auto;
   padding:clamp(24px,3.4vw,42px);border:1px solid var(--line-2);border-radius:var(--radius-lg);
   background:var(--box)}
@@ -638,8 +650,13 @@ body.pp-open{overflow:hidden}
 .rs-rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;
   -webkit-overflow-scrolling:touch}
 .rs-rail.dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
-.rs-rail>article{flex:0 0 clamp(200px,22vw,260px);padding:16px;border:1px solid var(--line);
-  border-radius:3px;background:transparent}
+.rs-card{flex:0 0 clamp(200px,22vw,260px);padding:16px;border:1px solid var(--line);
+  border-radius:3px;background:transparent;color:inherit}
+/* 프로젝트 페이지로 이어진 칸 — 호버하면 선과 제목이 하늘색 */
+a.rs-card{transition:border-color .15s ease}
+a.rs-card h3{transition:color .15s ease}
+a.rs-card:hover{border-color:var(--accent)}
+a.rs-card:hover h3{color:var(--accent)}
 .rs-rail time{display:block;color:var(--accent);font-size:var(--fs-label);letter-spacing:.06em}
 .rs-rail h3{margin:6px 0;font-size:var(--fs-lead);font-weight:800}
 .rs-rail b{display:block;color:var(--accent);font-size:var(--fs-label);font-weight:600}
@@ -674,9 +691,15 @@ body.pp-open{overflow:hidden}
 .cover-body h2:first-child,.md-body h2:first-child{margin-top:0;padding-top:0;border-top:0}
 .cover-body p,.md-body p{margin:0 0 14px}
 .cover-body strong,.md-body strong{color:var(--text);font-weight:700}
+/* 자기소개서 본문의 굵은 글씨는 색으로도 강조한다(인용으로 쓴 소제목은 그대로) */
+.cover-body p strong{color:var(--accent)}
+.cover-body blockquote p strong{color:var(--text)}
 .cover-body blockquote,.md-body blockquote{margin:0 0 18px;padding:2px 0 2px 18px;border-left:2px solid var(--accent);
   color:var(--text)}
 .cover-body blockquote p:last-child,.md-body blockquote p:last-child{margin-bottom:0}
+/* 자기소개서 인용(소제목) 줄은 옅은 하늘색 바탕을 깐다(위의 공통 인용 규칙보다 뒤에 있어야 여백이 먹는다) */
+.cover-body blockquote{padding:22px 26px;background:rgba(47,107,128,.09);border-radius:0 3px 3px 0}
+.cover-body blockquote p{font-size:19px;line-height:1.5}
 .cover-body hr,.md-body hr{height:0;margin:28px 0;border:0;border-top:1px solid var(--line)}
 .cover-body ul,.cover-body ol{margin:0 0 14px;padding-left:20px}
 /* 프로젝트 본문은 글머리 기호 폭만큼만 들여써서 굵은 소제목과 왼쪽 끝을 맞춘다 */
@@ -737,6 +760,16 @@ body.pp-open{overflow:hidden}
   color:var(--dim);font-size:var(--fs-small);position:relative;overflow:hidden;
   border-bottom:1px solid var(--line)}
 .proj-card-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 아트 파트 표시 — 썸네일 오른쪽 아래의 붓 아이콘 (art:true 인 프로젝트만) */
+.art-badge{position:absolute;right:3px;bottom:3px;z-index:1;display:grid;place-items:center;
+  width:28px;height:28px;border-radius:50%;background:rgba(27,31,36,.88);color:#e7ebee;line-height:0}
+.art-badge .ico{width:20px;height:20px;stroke-width:1.8}
+/* 붓털은 하늘색으로 채우고, 쇠붙이(손잡이 끝)는 흰색으로 채운다 */
+.art-badge .ico .a{stroke:#a6d9e8}
+.art-badge .ico .fill-a{fill:#a6d9e8}
+.art-badge .ico .fill{fill:currentColor}
+.proj-card-thumb .art-badge{right:10px;bottom:10px;width:46px;height:46px}
+.proj-card-thumb .art-badge .ico{width:30px;height:30px}
 .proj-card-meta{padding:14px 16px 16px}
 .proj-card-meta span{color:var(--accent);font-size:var(--fs-label);letter-spacing:.06em}
 .proj-card-meta h2{margin:5px 0;font-size:var(--fs-lead);font-weight:800}

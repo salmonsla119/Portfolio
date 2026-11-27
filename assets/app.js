@@ -7,6 +7,10 @@ var d=window.PORTFOLIO_DATA||{};
 function e(v){return String(v==null?'':v).replace(/[&<>'"]/g,function(c){
   return{'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]})}
 function q(id){return document.getElementById(id)}
+/* 썸네일처럼 잘라 보이는 자리에서 그림의 어느 쪽을 보일지 — data.js 의 thumbPos(예: "5% 50%") */
+/* 아트 파트로 들어간 프로젝트(data.js 의 art:true)는 썸네일 구석에 붓 아이콘을 단다 */
+function artBadge(p){return p&&p.art?'<span class="art-badge" title="아트 파트" aria-label="아트 파트">'+icon('brush')+'</span>':''}
+function thumbPos(p){return p&&p.thumbPos?' style="object-position:'+e(p.thumbPos)+'"':''}
 /* 프로젝트는 작업 기간이 늦게 끝난 것부터 보여 준다.
    기간을 안 적은 것은 data.js 에 쓴 차례대로 뒤에 붙는다 */
 function periodKey(p){
@@ -37,6 +41,8 @@ var ICONS={
   swap:'<path d="M3 8.5h15"/><path d="M14.5 5l3.5 3.5-3.5 3.5"/><path d="M21 15.5H6"/><path d="M9.5 12L6 15.5 9.5 19"/>',
   clip:'<rect x="5" y="4" width="14" height="18" rx="1"/><path d="M9 4V2.5h6V4"/><path d="M9 10.5h6M9 14.5h6"/>',
   down:'<path d="M12 3.5v11.5"/><path d="M7.5 11L12 15.5 16.5 11"/><path d="M4 20h16"/>',
+  tap:'<path d="M9 15.5V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M12 11V9.5a1.5 1.5 0 0 1 3 0v2"/><path d="M15 11.5v-1a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-.8a5.5 5.5 0 0 1-4.4-2.2l-2.6-3.3a1.5 1.5 0 0 1 2.3-1.9L9 15.5"/>',
+  brush:'<path d="M20.5 3.5l-8 8"/><path class="fill" d="M10.6 10.1l3.3 3.3-1 1-3.3-3.3z"/><path class="a fill-a" d="M9.6 11.1c-2.4.2-3.6 1.6-3.8 3.6-.2 2-1.1 3.4-2.8 4.3 3.6.9 7.4.2 8.7-2.5.5-1.1.4-2.2-.2-3.2z"/>',
   back:'<path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/>',
   image:'<rect x="3" y="5" width="18" height="14" rx="1"/><circle cx="8.5" cy="10" r="1.6"/><path d="M21 16.5l-5.5-5.5L9 17.5"/>',
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
@@ -221,8 +227,8 @@ function sheetTable(key){
     }else if(clip&&clip.src){
       media='<video class="screen-video" src="'+e(clip.src)+'" autoplay muted loop playsinline'
         +(p.image?' poster="'+e(p.image)+'"':'')+'></video>';
-    }else if(p.image){
-      media='<img class="screen-img" src="'+e(p.image)+'" alt="'+e(p.title)+'">';
+    }else if(p.hero||p.image){
+      media='<img class="screen-img" src="'+e(p.hero||p.image)+'" alt="'+e(p.title)+'">';
     }else{
       media='<span class="screen-empty">영상이나 대표 이미지를 넣어 주세요</span>';
     }
@@ -234,7 +240,7 @@ function sheetTable(key){
     /* 아래 줄의 "프로젝트 보기"도 지금 보고 있는 프로젝트로 */
     if(stageLink)stageLink.setAttribute('href','project.html?id='+encodeURIComponent(p.id));
   }
-  var arrows=document.querySelectorAll('.frame-nav .arrow');
+  var arrows=document.querySelectorAll('.fx-arrows .arrow');
   for(var i=0;i<arrows.length;i++){
     arrows[i].addEventListener('click',function(ev){
       if(!list.length)return;
@@ -245,13 +251,27 @@ function sheetTable(key){
   render();
 })();
 
+/* ================= 메인: 최신 소식 =================
+   프로젝트를 최신순(projects())으로 한 줄씩, 4개까지. 아직 제목을 안 적은 빈 틀은 뺀다. */
+(function(){
+  var ul=q('news-list');if(!ul)return;
+  ul.innerHTML=projects().filter(function(p){
+    return p.title&&p.title!=='프로젝트 제목 입력'}).slice(0,4).map(function(p){
+    var year=/^\d{4}$/.test(String(p.year||''))?p.year:'프로젝트',
+        sum=p.summary&&p.summary!=='간단 설명 입력'?' — '+p.summary:'';
+    return'<li><a href="project.html?id='+encodeURIComponent(p.id)+'">'
+      +'<span class="fx-news-chip">'+e(year)+'</span>'
+      +'<span class="fx-news-text"><b>'+e(p.title)+'</b>'+e(sum)+'</span></a></li>';
+  }).join('');
+})();
+
 /* ================= 프로젝트 목록 ================= */
 (function(){
   var grid=q('project-grid');if(!grid)return;
   grid.innerHTML=projects().map(function(p){
     var cover=p.image||((p.images||[])[0]||{}).src||'';
     return'<a class="proj-card" href="project.html?id='+encodeURIComponent(p.id)+'">'
-      +'<div class="proj-card-thumb">'+(cover?'<img src="'+e(cover)+'" alt="'+e(p.title)+'" loading="lazy">':'이미지 추가 영역')+'</div>'
+      +'<div class="proj-card-thumb">'+(cover?'<img src="'+e(cover)+'" alt="'+e(p.title)+'" loading="lazy"'+thumbPos(p)+'>':'이미지 추가 영역')+artBadge(p)+'</div>'
       +'<div class="proj-card-meta"><span>'+e(p.year)+'</span><h2>'+e(p.title)+'</h2>'
       +'<p>'+e(p.position||p.role||'')+'</p></div></a>';
   }).join('')||'<p class="rs-empty">프로젝트를 추가해 주세요</p>';
@@ -523,7 +543,7 @@ var BLOCKS={
       +(docs.length
         ?'<div class="doc-tabs" role="tablist">'+docs.map(function(r,i){
             return'<button type="button" class="doc-tab'+(i?'':' on')+'" data-doc="'+r.at+'">'
-              +e(r.doc.title||('기획서 '+(r.at+1)))+'</button>'}).join('')+'</div><div id="doc-view"></div>'
+              +e(r.doc.title||('기획서 '+(r.at+1)))+'</button>'}).join('')+'</div><div class="doc-view"></div>'
         :'<div class="media-empty">'+icon('clip')+'상세 기획서 추가 영역</div>')
       +'</div>'
       +(b.body?'<div class="md-body">'+bodyHtml(b.body)+'</div>':'');
@@ -559,15 +579,25 @@ var BLOCKS={
   }},
 
   /* 제안 목록 — `이름 | 상태 | 글키` 한 줄이 제안서 하나.
-     글키가 data.js 의 proposals 에 있으면 눌러서 창으로 띄운다 */
+     글키가 data.js 의 proposals 에 있으면 눌러서 창으로 띄운다.
+     `|` 가 없는 줄은 설명 글로 보고, 적은 차례 그대로 제안서 줄 사이에 놓는다 */
   '제안':{cls:'pj-free',tone:'light',make:function(c,b){
     var docs=c.p.proposals||{},
-        rows=String(b.body||'').split('\n').map(function(t){
-          return t.replace(/^[ \t]*[-*][ \t]+/,'').trim()}).filter(Boolean);
-    return(b.fields['제목']?'<h2 class="sec-title" data-ico="'+e(b.fields['아이콘']||'doc')+'">'
-          +mdLine(b.fields['제목'])+'</h2>':'')
-      +(b.fields['설명']?'<p class="pp-lead">'+mdLine(b.fields['설명'])+'</p>':'')
-      +'<ul class="pp-list">'+rows.map(function(t){
+        isRow=function(t){return t.indexOf('|')>=0},
+        chunks=[];   /* [{rows:[…]} 또는 {text:'…'}] 를 적은 차례대로 */
+    String(b.body||'').split('\n').forEach(function(line){
+      var kind=isRow(line)?'rows':(line.trim()?'text':'gap'),
+          last=chunks[chunks.length-1];
+      if(kind==='gap'){if(last&&last.text!=null)last.text+='\n';return}
+      if(kind==='rows'){
+        var t=line.replace(/^[ \t]*[-*][ \t]+/,'').trim();
+        if(last&&last.rows)last.rows.push(t);else chunks.push({rows:[t]});
+      }else{
+        if(last&&last.text!=null)last.text+=line+'\n';else chunks.push({text:line+'\n'});
+      }
+    });
+    function list(rows){
+      return'<ul class="pp-list">'+rows.map(function(t){
           var part=t.split('|').map(function(x){return x.trim()}),
               name=part[0],state=part[1]||'',key=part[2]||'',
               has=key&&docs[key],
@@ -577,9 +607,15 @@ var BLOCKS={
             :'<span class="'+cls+'">')
             +'<span class="pp-name">'+mdLine(name)+'</span>'
             +(state?'<span class="pp-state">'+e(state)+'</span>':'')
-            +(has?icon('down'):'')
+            +(has?icon('tap'):'')
             +(has?'</button>':'</span>')+'</li>'}).join('')
-      +'</ul>';
+        +'</ul>';
+    }
+    return(b.fields['제목']?'<h2 class="sec-title" data-ico="'+e(b.fields['아이콘']||'doc')+'">'
+          +mdLine(b.fields['제목'])+'</h2>':'')
+      +(b.fields['설명']?'<p class="pp-lead">'+mdLine(b.fields['설명'])+'</p>':'')
+      +chunks.map(function(k){
+        return k.rows?list(k.rows):'<div class="md-body pp-text">'+bodyHtml(k.text.trim())+'</div>'}).join('');
   }},
 
   /* 엑셀 표 — assets/sheets.js 의 이름을 적는다 */
@@ -592,9 +628,7 @@ var BLOCKS={
   }}
 };
 
-/* 제안서 창 — 마우스를 올리면 뜨고, 누르면 고정된다.
-   고정했을 때만 바탕 스크롤을 잠근다(지나가다 열릴 때 화면이 흔들리지 않게) */
-var ppPinned=false,ppTimer=null;
+/* 제안서 창 — 줄을 누르면 가운데 창으로 뜬다. 바깥·×·Esc 로 닫고 바탕 스크롤은 잠근다 */
 function proposalBox(){
   var box=document.getElementById('pp-modal');
   if(box)return box;
@@ -607,35 +641,24 @@ function proposalBox(){
   box.addEventListener('click',function(ev){
     if(ev.target===box||ev.target.classList.contains('pp-close'))hideProposal();
   });
-  /* 목록에서 창으로 마우스가 건너오는 사이에 닫히지 않게 한다 */
-  box.addEventListener('mouseenter',function(){clearTimeout(ppTimer)});
-  box.addEventListener('mouseleave',proposalLater);
   document.addEventListener('keydown',function(ev){
     if(ev.key==='Escape')hideProposal();
   });
   return box;
 }
-function showProposal(md,title,pin){
-  clearTimeout(ppTimer);
-  if(ppPinned&&!pin)return;          /* 고정해 둔 글은 지나가도 바뀌지 않는다 */
+function showProposal(md,title){
   var box=proposalBox();
   box.querySelector('.pp-title').textContent=title||'';
   box.querySelector('.pp-body').innerHTML=bodyHtml(md||'');
   box.hidden=false;
-  box.classList.toggle('is-pinned',!!pin);
-  if(pin){ppPinned=true;document.body.classList.add('pp-open');
-    box.querySelector('.pp-close').focus()}
+  document.body.classList.add('pp-open');
   paintIcons(box);
-}
-/* 잠깐 뒤에 닫는다 — 그 사이 창이나 다른 줄에 닿으면 취소된다 */
-function proposalLater(){
-  clearTimeout(ppTimer);
-  ppTimer=setTimeout(function(){if(!ppPinned)hideProposal()},180);
+  box.querySelector('.pp-sheet').scrollTop=0;
+  box.querySelector('.pp-close').focus();
 }
 function hideProposal(){
-  clearTimeout(ppTimer);ppPinned=false;
   var box=document.getElementById('pp-modal');
-  if(box){box.hidden=true;box.classList.remove('is-pinned')}
+  if(box)box.hidden=true;
   document.body.classList.remove('pp-open');
 }
 
@@ -730,7 +753,7 @@ function renderBlocks(md,c){
     var slides=(p.images||[]).filter(function(x){return x&&x.src}),
         tags=String(p.genre||'').split(/[,·]/).map(function(t){return t.trim()}).filter(Boolean),
         docs=(p.documents||[]).filter(function(x){return x&&x.src}),
-        hero=coverOf(p),
+        hero=p.hero||coverOf(p),   /* 영상 칸에만 다른 그림을 쓰려면 data.js 의 hero */
         others=list;   /* 지금 보고 있는 것도 자리를 지킨다(.on 으로 표시) */
 
     /* 맨 위 16:9 칸: 영상이 있으면 영상을 틀고, 없으면 대표 이미지.
@@ -775,8 +798,8 @@ function renderBlocks(md,c){
               var now=x.id===p.id;
               return'<button type="button" class="pj-thumb'+(now?' on':'')+'" data-go="'+e(x.id)
                 +'" title="'+e(x.title)+'"'+(now?' aria-current="true"':'')+'>'
-                +(c?'<img src="'+e(c)+'" alt="'+e(x.title)+'" loading="lazy">'
-                   :'<span class="pj-thumb-empty">'+e(x.title)+'</span>')+'</button>'}).join('')
+                +(c?'<img src="'+e(c)+'" alt="'+e(x.title)+'" loading="lazy"'+thumbPos(x)+'>'
+                   :'<span class="pj-thumb-empty">'+e(x.title)+'</span>')+artBadge(x)+'</button>'}).join('')
           +'</div>'
           +'<button type="button" class="pj-thumbs-arrow" data-scroll="1" aria-label="다음 프로젝트들">›</button>'
         +'</div>'
@@ -816,18 +839,14 @@ function renderBlocks(md,c){
       });
     }
 
-    /* 제안서는 마우스를 올리기만 해도 열리고, 누르면 그 자리에 고정된다
-       (메인 특기 설명판과 같은 방식) */
+    /* 제안서 — 글이 달린 줄을 누르면 창으로 연다 */
     var pps=root.querySelectorAll('.pp-item.has-doc');
-    function ppShow(el,pin){
-      showProposal((p.proposals||{})[el.getAttribute('data-pp')],
-        el.querySelector('.pp-name').textContent,pin);
-    }
     for(var pi=0;pi<pps.length;pi++){
-      pps[pi].addEventListener('mouseenter',function(ev){ppShow(ev.currentTarget,false)});
-      pps[pi].addEventListener('mouseleave',proposalLater);
-      pps[pi].addEventListener('focus',function(ev){ppShow(ev.currentTarget,false)});
-      pps[pi].addEventListener('click',function(ev){ppShow(ev.currentTarget,true)});
+      pps[pi].addEventListener('click',function(ev){
+        var el=ev.currentTarget;
+        showProposal((p.proposals||{})[el.getAttribute('data-pp')],
+          el.querySelector('.pp-name').textContent);
+      });
     }
 
     /* 오른쪽 위 썸네일 → 그 프로젝트로 내용 교체 */
@@ -858,10 +877,11 @@ function renderBlocks(md,c){
       });
     }
 
-    /* 기획서 뷰어 */
-    var docView=q('doc-view');
-    if(docView&&docs.length){
-      var tabs=root.querySelectorAll('.doc-tab');
+    /* 기획서 뷰어 — 기획서 칸이 여러 개(탭마다 하나씩)일 수 있으므로 칸마다 따로 건다 */
+    var docBoxes=root.querySelectorAll('.docs');
+    for(var db=0;db<docBoxes.length&&docs.length;db++)(function(box){
+      var docView=box.querySelector('.doc-view');if(!docView)return;
+      var tabs=box.querySelectorAll('.doc-tab');
       var showDoc=function(n){
         var x=docs[n];if(!x)return;
         var src=String(x.src||''),ext=src.split('?')[0].split('.').pop().toLowerCase(),
@@ -888,7 +908,7 @@ function renderBlocks(md,c){
           showDoc(parseInt(ev.currentTarget.getAttribute('data-doc'),10)||0)});
       }
       if(tabs.length)showDoc(parseInt(tabs[0].getAttribute('data-doc'),10)||0);
-    }
+    })(docBoxes[db]);
   }
 
   var id=new URLSearchParams(location.search).get('id');
@@ -910,20 +930,35 @@ function renderBlocks(md,c){
   /* 프로젝트 목록 — 좌우로 끌어서 넘긴다 */
   var rail=q('rs-projects');
   if(rail){
-    var ps=(d.resumeProjects||[]);
+    var ps=(d.resumeProjects||[]),
+        /* 제목이 같은 프로젝트가 있으면 그 상세 페이지로 잇는다 */
+        byTitle={};
+    (d.projects||[]).forEach(function(p){if(p.title)byTitle[p.title]=p.id});
     rail.innerHTML=ps.map(function(x){
-      return'<article><time>'+e(x.year||'연도 입력')+'</time><h3>'+e(x.title||'프로젝트명 입력')+'</h3>'
-        +'<b>'+e(x.role||'역할 입력')+'</b><p>'+e(x.detail||'설명 입력')+'</p></article>'}).join('')
+      var id=byTitle[x.title],
+          inner='<time>'+e(x.year||'연도 입력')+'</time><h3>'+e(x.title||'프로젝트명 입력')+'</h3>'
+        +'<b>'+e(x.role||'역할 입력')+'</b><p>'+e(x.detail||'설명 입력')+'</p>';
+      return id?'<a class="rs-card" href="project.html?id='+encodeURIComponent(id)+'">'+inner+'</a>'
+               :'<article class="rs-card">'+inner+'</article>'}).join('')
       ||'<p class="rs-empty">프로젝트를 입력해 주세요</p>';
-    var dragging=false,startX=0,startScroll=0;
+    /* 끌어서 넘기기 — 조금이라도 끌었으면 그 클릭은 링크로 보내지 않는다.
+       누르자마자 포인터를 붙잡으면 클릭이 목록으로 가 버려 링크가 안 열리므로
+       5px 넘게 움직였을 때만 붙잡는다 */
+    var down=false,dragging=false,moved=false,startX=0,startScroll=0;
     rail.addEventListener('pointerdown',function(ev){
-      dragging=true;startX=ev.clientX;startScroll=rail.scrollLeft;
-      rail.setPointerCapture(ev.pointerId);rail.classList.add('dragging')});
+      down=true;dragging=false;moved=false;startX=ev.clientX;startScroll=rail.scrollLeft});
     rail.addEventListener('pointermove',function(ev){
+      if(!down)return;
+      if(!dragging&&Math.abs(ev.clientX-startX)>5){
+        dragging=moved=true;rail.setPointerCapture(ev.pointerId);rail.classList.add('dragging')}
       if(dragging)rail.scrollLeft=startScroll-(ev.clientX-startX)});
-    var stop=function(){dragging=false;rail.classList.remove('dragging')};
+    var stop=function(){down=dragging=false;rail.classList.remove('dragging')};
     rail.addEventListener('pointerup',stop);
     rail.addEventListener('pointercancel',stop);
+    rail.addEventListener('click',function(ev){
+      if(moved){ev.preventDefault();ev.stopPropagation();moved=false}},true);
+    /* 링크 그림이 끌려 나가지 않게 */
+    rail.addEventListener('dragstart',function(ev){ev.preventDefault()});
   }
 
   var careers=q('rs-careers');

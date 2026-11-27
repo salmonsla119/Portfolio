@@ -492,7 +492,7 @@ projects:[
 게임 사이클을 보기 위한 ==1스테이지 분량==
 
 @@기획서
-제목: **컨셉** 기획서
+제목: High Num **컨셉** 기획서
 이름: 컨셉 기획서
 
 @@탭 워크 플로우
@@ -643,8 +643,8 @@ projects:[
 - 팀 내 권한 분할 및 체계 확정
 
 이것으로 일주일 늦어졌던 개발 일정을 효율화시켜 ==제 시간에 맞출 수 있었습니다==.
-`,shortVideos:[{src:"https://www.youtube.com/watch?v=mYlwMKpCUC0&t=1s",title:"High Num 소개 영상"}],images:[],documents:[{title:"2026년 8월 작업 캘린더",src:"assets/documents/work-calendar-2026-08.xlsx",sheet:"work-calendar-2026-08"},{title:"컨셉 기획서 Ver 1.1.2",src:"assets/documents/highnum-concept-ver1.1.2.pdf"}]},
-  {id:"project-02",year:"2026",title:"타일 시공 마스터",genre:"캐주얼 클리커",role:"내 역할 입력",summary:"낡은 타일을 부수고, 새로 칠하고, 완성하자!",body:"프로젝트 상세 설명 입력",image:"assets/images/project-02-logo.png",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"2026.06.30 ~ 2026.08.03",position:"비주얼 가이드, 리소스 작업",gains:"리소스 관리, UI 작업 파이프라인",quote:"",problem:"",solution:{before:"",after:"",note:""},md:`@@소개
+`,shortVideos:[{src:"https://www.youtube.com/watch?v=mYlwMKpCUC0&t=1s",title:"High Num 소개 영상"}],images:[],documents:[{title:"2026년 8월 작업 캘린더",src:"assets/documents/work-calendar-2026-08.xlsx",sheet:"work-calendar-2026-08"},{title:"High Num 컨셉 기획서",src:"assets/documents/highnum-concept-ver1.1.2.pdf"}]},
+  {id:"project-02",year:"2026",title:"타일 시공 마스터",genre:"캐주얼 클리커",role:"내 역할 입력",summary:"낡은 타일을 부수고, 새로 칠하고, 완성하자!",body:"",image:"assets/images/project-02-logo.png",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"2026.06.30 ~ 2026.08.03",position:"비주얼 가이드, 리소스 작업",gains:"리소스 관리, UI 작업 파이프라인",quote:"",problem:"",solution:{before:"",after:"",note:""},md:`@@소개
 
 @@탭 프로젝트
 
@@ -796,6 +796,7 @@ projects:[
 설명: 의뢰 실패 · 의뢰 완료
 
 @@기획서
+제목: 타일 시공 마스터 **컨셉** 기획서
 `,shortVideos:[{src:"assets/videos/project-02-hero.mp4",title:"타일 시공 마스터 소개 영상"}],images:[],documents:[{title:"타일 시공 마스터 컨셉 기획서",src:"assets/documents/tile-master-concept.pdf"}]},
   {id:"project-03",year:"2026",title:"다녀가용",genre:"인크리멘탈, 로그라이크",role:"내 역할 입력",summary:"원시부터 우주까지, 다녀가용! 건물을 부수고 골드를 빼앗는 인크리멘탈 게임",body:"",image:"assets/images/project-03-key.webp",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"2026.09.28 ~ 2026.11.20",position:"비주얼 가이드, 기획, 리소스 작업",gains:"리소스 규격 설정, 게임 루프 설정",quote:"",problem:"",solution:{before:"",after:"",note:""},md:`@@소개
 
@@ -975,6 +976,8 @@ projects:[
 - 밝은 색 위주
 
 @@기획서
+제목: 다녀가용 **컨셉** 기획서
+이름: 컨셉
 
 @@탭 워크 플로우
 
@@ -1074,6 +1077,13 @@ projects:[
 - 리소스 체크리스트가 따로 존재하지 않아 기획서에 각자 적은 파편화된 리소스를 놓치는 문제
 - 리소스 체크리스트 제작 후 작성방법 안내
 
+@@이미지
+그림: assets/images/project-03-resource-checklist.webp
+
+@@기획서
+제목: **리소스** 체크리스트
+이름: 체크리스트
+
 @@문제
 제목: 리소스 관리 문제
 
@@ -1084,50 +1094,58 @@ projects:[
 
 @@제안
 제목: 아이디어, 프로토타입 제안
+
+각자 게임 아이디어를 제시
+
 - 러너 형식 드래곤 게임 제안 | 채택 | 아이디어
 
 @@제안
 제목: 재미요소 논의
-설명: 게임 플레이가 늘어진다고 생각
+구역: 어둡게
+
+게임 플레이가 늘어진다는 판단을 내림
+
+### 대응
+
 - 허들 설정 방법에 대한 제안서 | 논의 | 허들
 - 초반부 게임 늘어짐 해결 방법에 대한 제안서 | 논의 | 초반스퍼트
 - 방치와 능동적 조작 중 하나를 선택해야 한다는 제안서 | 기각 | 방치
 - 강화 스탯의 타입 분류 제안서 | 논의 | 강화타입
 - 드래곤 종류 별 경험 차별화 제안서 | 논의 | 드래곤종류
 
-@@게임 추가 컨텐츠 논의
-구역: 어둡게
-
-- 미니게임 형식을 집어넣자는 방향이 정해짐
-- 미니게임이 게임의 흐름을 끊고 동떨어진다고 판단
-- 스테이지가 넘어갈때마다 미니게임을 넣자는 방향 결정
-
 @@제안
-구역: 어둡게
+제목: 게임 추가 컨텐츠 논의
+
+미니게임 형식을 집어넣는 방향이 결정됨
+미니게임이 게임의 흐름을 끊고 동떨어진다고 판단을 내림
+
+### 대응
+
 - 성장 컨텐츠와 엮인 미니게임 구조 제안서 | 기각 | 성장미니게임
 - 스테이지 흐름 끊김을 우려해 구두 제안 | 기각
 
 @@제안
-제목: 게임 재미요소 논의 2
-설명: QA 후 제안서 작성
+제목: 게임 개선 제안
+구역: 어둡게
+
+QA후 여러 개선 필요 사항 체감
+
+### 대응
+
 - 공격력에 관여하는 강화 둘이 모두 비싸거나 후반 강화 — 비용 하락 혹은 초반 시점 해금 제안 | 논의 | 스킬밸런싱
 - 초반 스타터가 특정 위치를 제외하면 디메리트를 줘 선택 강제 — 초반 스타터 위치 문제 제기 | 논의 | 스타터위치
 - 재화 부족 상황에 재화 획득량 강화 한계가 낮은 문제 — 강화 한계 해제 제안 | 논의 | 재화한계
 - 이동속도 강화 비쌈으로 템포 느림 문제 — 가격 하향 제안 | 논의 | 이동속도
 - 강화 내에서 지수 증가가 일어나지 않음 — 배율 상승 혹은 강화 곱연산 되는 강화 종류 확장 제안 | 논의 | 지수증가
 
-@@게임 방향성 수정
-설명: 게임 리뉴얼 제안서 작성
-구역: 어둡게
+@@제안
+제목: 게임 방향성 수정
 
-- 적의 체력으로 허들을 두지 않고 적의 공격력으로 허들을 두는 형식 — 늘어짐 삭제
+- 적의 체력으로 허들을 두지 않고 적의 공격력으로 허들을 두는 형식 — 늘어짐 삭제 | 일부 채택 일부 기각 | 리뉴얼
+
 - 수동 공격 요소 추가
 - 인게임에서 알을 랜덤 드랍, 아웃게임에 로비 배치 후 알 가챠, 유물 등을 추가하는 방안
-
-@@제안
-구역: 어둡게
-- 게임 리뉴얼 제안서 | 일부 채택 일부 기각 | 리뉴얼
-`,shortVideos:[],images:[],proposals:{
+`,shortVideos:[{src:"assets/videos/project-03-hero.mp4",title:"다녀가용 소개 영상"}],images:[],proposals:{
     아이디어:`**장르**
 - 육성, 인크리멘탈
 
@@ -1453,15 +1471,330 @@ projects:[
 옆의 유물 배치 공간
 - 획득한 유물을 배치할 수 있음
 - 배치해야만 유물 효과가 적용됨`
-  },documents:[{title:"다녀가용 컨셉 기획서",src:"assets/documents/dragon-concept.pdf"}]},
-  {id:"project-04",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
-  {id:"project-05",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
-  {id:"project-06",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
-  {id:"project-07",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
-  {id:"project-08",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
-  {id:"project-09",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
-  {id:"project-10",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
-  {id:"project-11",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
-  {id:"project-12",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"프로젝트 상세 설명 입력",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]}
+  },documents:[{title:"다녀가용 컨셉 기획서",src:"assets/documents/dragon-concept.pdf"},{title:"다녀가용 리소스 체크리스트",src:"assets/documents/dragon-resource-checklist.xlsx",sheet:"dragon-resource-checklist"}]},
+  {id:"project-04",art:true,year:"2024",title:"My Darkest Friend",genre:"로그라이크, 육성 시뮬레이션",role:"내 역할 입력",summary:"인간 '화이트'와 괴물 '블랙'이 몰래 사람을 잡아먹으며 성장해나가는 육성 시뮬레이션 게임",body:"",image:"assets/images/darkdoc/logo.webp",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"2024.03.29 ~ 2024.10.27",position:"아트 전반",gains:"돌발상황 대처",quote:"",problem:"",solution:{before:"",after:"",note:""},md:`@@소개
+
+@@탭 프로젝트
+
+@@게임 개요
+
+==**가장 어두운 시간 찾아온, 나의 가장 어두운 친구**==
+
+- 게임명: My Darkest Friend
+- 게임 주제: 인간 '화이트'와 괴물 '블랙'이 몰래 사람을 잡아먹으며 성장해나가는 육성 시뮬레이션 게임
+- 장르: #흑백_도트 #로그라이크 #육성_시뮬레이션
+- 플랫폼/툴: PC Windows / Unity 제작
+- 주요 대상층: 스토리 위주의 게임을 선호하는 10-20대 유저
+- 게임 소재: 성장, 크리쳐, 역공포, 어드벤처, 선택의 중요성, 멀티엔딩
+- 게임 목표: 엔딩 달성 / 수집
+
+### About My Darkest Friend
+
+가정폭력을 당하던 어린아이 '화이트', 화이트의 아버지를 잡아먹고 태어난 그림자 괴물 '블랙'.
+원수이자 영웅인 괴물을 이용하거나 혹은 이용당하며, 존재를 들키지 않고 살아남아 독특한 우정을 키워나가세요.
+
+==우리의 목적은 하나, 성장입니다.==
+
+### 기획 의도
+
+- 주인공에게 몰입하며 즐길 수 있는 ==스토리 중점==의 게임
+- 선악이 모호한 순수함을 지닌 두 캐릭터를 통해 성향과 목적, 지향 플레이에 따라 ==다른 성장==
+- 플레이어의 선택에 따라 스토리의 분위기, 장르까지 변화하는 ==변칙적==인 게임
+- 기존의 게임과는 다른 방식의 ==새로움==으로 플레이어 개인의 만족도와 재미를 높이는 게임
+
+@@게임의 재미요소
+구역: 어둡게
+
+==#선택과_집중== ==#맞춤_성향_플레이== ==#괴물과의_교감== ==#퍼즐_로그라이크==
+
+### #1 매력적인 스토리 중심
+
+- 인간과 괴물의 협력과 우정, 혹은 기만. 다양한 면모를 살필 수 있는 스토리
+- 다양한 지역과 상황에서 ==불시에 등장==하는 대화와 스토리
+
+### #2 독특한 게임 방식
+
+- ==맵의 밝기==에 따라 캐릭터를 ==번갈아 조작==하며 목표까지 도달하는 탐색 구간
+- ==로그라이크== 형식의 각 맵에 따라 **변화하는 지형**으로 모험심을 자극
+
+### #3 다양한 멀티 엔딩
+
+- 플레이어가 직접 스토리의 흐름을 제어하고 바꿀 수 있는 ==선택의 중요성==
+- 플레이 성향과 쌓아온 스탯에 따라 다양하게 결정되는 ==멀티 엔딩== 요소
+
+### #4 캐릭터와의 교감
+
+- 인간과 괴물 두 캐릭터를 함께 조작하며 교감하고 대화할 수 있는 ==일상 구간==
+- 성장해나가는 두 캐릭터를 플레이어가 직접적으로 지켜볼 수 있는 성격 변화 요소
+
+@@이미지
+그림: assets/images/darkdoc/bulb.webp, assets/images/darkdoc/hand.webp
+
+@@게임 핵심 매커니즘
+
+==두 캐릭터가 성장하는 것이 게임의 주된 목표이다.==
+
+### 주간 일정
+
+7일 단위로 일정을 계획할 수 있다.
+일정은 탐색, 대화, 행동 세 가지로 구분되며,
+각 행동은 주 1회 이상 필수로 배치해야 한다.
+
+### 게임 총 기간
+
+- 1년 = 4개월, 1개월 = 4주, 1주 = 7일
+- 총 10년 (160턴)
+
+### 일정 배치
+
+흐름: 일주일 시작 > 탐색 · 대화 · 일상 > 정산
+
+카드: assets/images/darkdoc/icon-explore.webp, assets/images/darkdoc/icon-talk.webp, assets/images/darkdoc/icon-daily.webp
+- 탐색: 퍼즐 어드벤처 구간. 지역을 탐색하며 NPC 포식 가능. 한 층 선택시 다른 층 입장 불가. 밝은 지역에서는 '화이트', 어두운 지역에서는 '블랙' 조작 가능
+- 대화: 자아 성장에 큰 영향. 선택지를 통해 진행 가능.
+- 일상: 3가지 행동으로 구성. 분기별 선택 가능 행동 변경. '구매' 일정 고정 (TV로 상점 이용)
+
+@@이미지
+그림: assets/images/darkdoc/weekly.webp, assets/images/darkdoc/screen.webp
+비율: 원본
+설명: 주간 일정 · 탐색 화면
+
+@@게임 콘셉트
+구역: 어둡게
+
+<My Darkest Friend>는 화이트와 블랙, 두 캐릭터의 성장 이야기를 담은 로그라이트형 게임입니다.
+
+- 빛과 어둠: 밝은 곳과 어두운 곳을 번갈아 가며 캐릭터를 조작하는 조도 시스템을 통해 다소 루즈해질 수 있는 탐색 구간의 재미요소 추가
+- 레트로 그래픽: 흑백 4bit의 도트 그래픽을 통해 레트로 감성을 불러일으킴
+- 선택과 이야기: 플레이어의 선택으로 만들어나갈 수 있는 이야기의 전개 방식과 다양한 멀티 엔딩
+- 함께하는 성장: 플레이어가 직접 육성한 캐릭터가 점점 성장해나가는 것을 느낄 수 있음
+
+@@이미지
+그림: assets/images/darkdoc/keyart.webp
+
+@@이미지
+그림: assets/images/darkdoc/room.webp, assets/images/darkdoc/map.webp
+비율: 원본
+
+@@이미지
+그림: assets/images/darkdoc/illust-1.webp, assets/images/darkdoc/illust-2.webp
+비율: 원본
+
+@@이미지
+그림: assets/images/darkdoc/sprite-1.webp, assets/images/darkdoc/sprite-2.webp, assets/images/darkdoc/sprite-3.webp, assets/images/darkdoc/sprite-4.webp, assets/images/darkdoc/sprite-5.webp
+비율: 원본
+
+@@기획서
+제목: My Darkest Friend **컨셉** 기획서
+
+@@탭 문제 상황
+
+@@문제
+제목: **돌발상황** 발생
+
+2인 팀으로 각각 기획 / UI / 캐릭터, 나머지 아트를 맡아서 작업하던 팀
+
+- 작업 중 손가락 부상, 작업 불가해짐
+- 기획자의 취업으로 많은 작업이 불가해짐
+
+@@해결
+제목: **대응**
+
+- 2주 뒤 손가락의 최소 회복 즉시 작업 시작
+- 기획자가 맡았던 나머지 아트 작업을 모두 받아와 담당
+- 외주 프로그래머에게 파일 컨벤션과 리소스 사용 지침 제작해서 전달
+
+@@문제
+제목: **추가** 돌발상황
+
+- 개발 일정이 끝나기 2주 전 게임 테스트에서 프로그래머가 챕터 2를 통째로 누락시켰다는 사실을 발견
+
+@@해결
+제목: **대응**
+
+- QA에 직접 참여, 누락과 오류 검수
+`,shortVideos:[{src:"assets/videos/project-04-hero.mp4",title:"My Darkest Friend 소개 영상"}],images:[],documents:[{title:"My Darkest Friend 컨셉 기획서",src:"assets/documents/my-darkest-friend-concept.pdf"}]},
+  {id:"project-05",art:true,year:"2025",title:"코나와 스노래빗",genre:"액션, 어드벤처, 캐주얼, 인디",role:"내 역할 입력",summary:"악동들의 냉동 액션!",body:"",image:"assets/images/project-05-thumb.png",thumbPos:"4% 50%",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"2025.02.18 ~ 2025.11.30",position:"배경원화",gains:"원화 - 3D - 레벨 파이프라인",quote:"",problem:"",solution:{before:"",after:"",note:""},md:`@@소개
+링크: Steam 페이지 | https://store.steampowered.com/app/3985850/%EC%BD%94%EB%82%98%EC%99%80_%EC%8A%A4%EB%85%B8%EB%9E%98%EB%B9%97/?l=koreana
+`,shortVideos:[{src:"assets/videos/project-05-hero.mp4",title:"코나와 스노래빗 트레일러"}],images:[],documents:[]},
+  {id:"project-06",art:true,year:"2022",title:"Last Hideout",genre:"전략, 보드게임",role:"내 역할 입력",summary:"좀비를 막고 생존하는 4인 보드게임",body:"",image:"assets/images/project-06-thumb.webp",hero:"assets/images/project-06-board.webp",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"2022.12 ~ 2022.12.26",position:"기획, 아트",gains:"실제 제작 경험",quote:"",problem:"",solution:{before:"",after:"",note:""},md:`@@소개
+
+@@탭 프로젝트
+
+@@개발 게임
+그림: assets/images/lhdoc/logo.webp
+그림위치: 왼쪽
+
+==**믿을 것은 나 자신 뿐, 끝까지 살아남아라!**==
+
+- 게임명: LAST HIDEOUT (라스트 하이드아웃)
+- 장르: 좀비 아포칼립스, 배틀로얄, 전략, 생존 경쟁
+- 인원 / 연령: 2~4인 / 12세 이상
+- 시놉시스: 믿을 것은 나 자신 뿐, 끝까지 살아남아라! 다가오는 좀비들, 마지막 순간에 남을 수 있는 은신처는 단 한 곳 뿐...!
+- 기획의도: 친구들과 함께 즐길 수 있는 ==좀비 배틀로얄==
+
+@@비교 대상 게임
+구역: 어둡게
+
+### 뱅!
+
+- 장르: 미국 서부, 협잡, 카드게임, 추리, 전투, 롤플레잉
+- 인원 / 연령: 4~7인 / 8세 이상
+- 시놉시스: 숨막히는 서부의 총격전! 서로 목적이 다른 총잡이들이 마을에 모였습니다. 과연 보안관은 이들 중 악당을 골라내고 마을을 지킬 수 있을까요?
+- 기획의도: 다수의 인원이 함께 가볍게 즐길 수 있는 쉽고 간편한 게임
+
+### 데드 오브 윈터
+
+- 장르: 좀비 아포칼립스, 협잡, 호러, 롤플레잉, 크로스로드
+- 인원 / 연령: 2~5인(4인 추천) / 14세 이상
+- 시놉시스: 혹한 속에서 힘을 합친 생존자들… 허나, 서로를 믿을 수 있는가?
+- 기획의도: 자신의 역할에 몰입해 긴 시간 집중하며 다른사람들과 협동하는 게임
+
+### 폭탄 돌리기
+
+- 장르: 단어연상, 가족, 카드게임, 아이스브레이킹
+- 인원 / 연령: 2~12인 / 5세 이상
+- 시놉시스: 순발력과 집중력이 필요한 순간! 폭탄이 터지기 전에 다른 사람에게 넘겨야 해요!
+- 기획의도: 인원에 구애받지 않고 남녀노소 관계없이 다 같이 즐길 수 있는 단순한 게임
+
+@@게임의 목표
+그림: assets/images/lhdoc/keyart.webp
+
+《LAST HIDEOUT》은 ==좀비 아포칼립스를 배경으로 한 서바이벌 게임==입니다.
+
+1년간 도시는 황폐해지고, 좀비와의 전쟁으로 인한 여러 흔적들이 고스란히 남아있죠.
+플레이어 여러분은 지금까지 살아남은 몇 안 되는 생존자 중 하나로, 은신처에 숨어 세계의 멸망을 지켜보고 있습니다.
+
+그러나, 준비한 식량은 점점 더 떨어져가고... 좀비는 점점 더 은신처에 가까워져 갑니다.
+살아남기 위해서는 좀비를 떨어트려야 합니다! 그것이 이웃들을 위험에 빠트릴 수 있는 길일지라도 말이죠.
+
+각 플레이어는 좀비를 자신의 은신처로부터 떨어트리거나, 혹은 다른 플레이어의 은신처로 유도하는 방식으로 게임을 진행할 수 있습니다.
+==끝까지 살아남은 플레이어만이 게임에서 승리==하게 됩니다.
+
+@@핵심 기능 및 전략
+구역: 어둡게
+
+1. 좀비를 움직여 자신의 안전을 확보하고, 다른 플레이어를 공격한다.
+2. 선과 악 두 가지 성향으로 게임에 몰입하며 자신만의 스토리를 만들어나간다.
+3. 여러 상황을 제공하는 카드를 이용하여 게임의 판도를 뒤집는다.
+
+@@아이디어 우수성
+구역: 어둡게
+
+### 1. 몰입성 증가
+
+상황 카드를 이용해 ==스토리를 추가==하고, 플레이어가 개입 가능한 변칙적인 요소들을 만든다. 이것이 ==플레이어의 몰입성을 증가시키는 요소==로 작용한다.
+
+게임이 재미있는 이유는 게임이 '상호작용성과 스토리텔링'으로 조합되어 있기 때문이다. 게임은 플레이어가 조작을 입력하면, 그에 대한 반응을 내보낸다.
+
+### 2. 직관적인 디자인
+
+디자인을 보다 직관적으로 하여 플레이어의 ==접근성==을 높인다. 플레이어들은 (…) 콘셉트와 디자인이 확실할 경우 이에 이끌린다.
+
+소비자는 (…) 게임을 퍼블리셔만큼 면밀히 살펴보지 않는다. 게임성은 물론 겉으로 보이는 디자인도 중요해진 시대가 온 것이다.
+
+### 3. 좀비 아포칼립스 콘셉트의 이점
+
+좀비 아포칼립스는 이미 한국에서 여러 차례 ==성공한 전적==이 있으며, 코로나로 인해 전 세계적으로 공감 가능한 요소이다.
+
+코로나 팬데믹으로 좀비 아포칼립스를 다룬 작품이 주목받고 있다. 넷플릭스 <킹덤>은 뉴욕타임스 최고 인터내셔널 TV쇼 TOP10에 선정되었다.
+
+@@장점 및 특징
+
+- 회전률: 평균 20~40분의 플레이타임을 지녀 회전률이 좋다.
+- 간소한 규칙: 간소화된 쉬운 규칙으로 플레이어가 쉽게 이해할 수 있다.
+- 일러스트 첨부: 설명과 함께 일러스트를 첨부하여, 보다 직관적인 상황 설명이 가능하다.
+- 컴포넌트 축소: 필요없는 컴포넌트는 과감하게 없애 번거로움을 배제했다.
+
+@@내용물 · 규칙 · 게임 준비
+구역: 어둡게
+
+### 내용물
+
+1. 보드판 1개
+2. 식량 토큰 20개
+3. 성향 토큰 4개
+4. 좀비 말 20개
+5. 행동(상황) 카드 60장
+6. 위기 카드 30장
+7. 캐릭터 카드 6장
+8. 바리케이트 12개
+
+### 규칙
+
+1. 한 번의 차례에 같은 카드를 두 장 이상 사용할 수 없습니다.
+2. 한 번의 차례에 <진군> 은 한 장만 사용할 수 있습니다. (이 제한은 <진군> 에만 적용됩니다)
+3. 두 번째 라운드 이후 식량 5개가 있다면 바리케이트 하나로 바꿀 수 있습니다.
+4. 자신의 턴에 아무런 카드도 사용하지 않는다면 식량이 하나 차감됩니다.
+5. 자신의 턴이 시작될 때 카드를 2장씩 가져옵니다. 카드는 최대 5장까지 소유할 수 있습니다.
+6. 카드는 사용하지 않고 버릴 수 없습니다.
+7. 더 이상 뽑을 카드가 없다면, 사용된 카드 더미를 섞어 다시 올려놓습니다.
+
+### 게임 준비
+
+보드판을 중앙에 놓습니다.
+바리케이트를 3개씩 가져와 보드의 은신처 앞에 놓습니다.
+
+캐릭터 카드를 모두 섞어 한 장씩 가지고, 각자 받은 카드에 표시된 만큼 식량을 가져옵니다.
+성향 토큰을 하나씩 가져와 표시된 만큼 이동합니다. 플레이어 카드는 보드 위에 올려둡니다.
+보드의 중앙에 좀비 말을 플레이어의 수만큼 올립니다.
+
+행동 카드를 섞고 각 플레이어에게 5장씩 나누어 줍니다. 남은 카드 더미는 빈 공간에 올립니다.
+위기 카드를 섞고 마찬가지로 빈 공간에 더미를 올려둡니다.
+
+@@게임 구성물
+그림: assets/images/lhdoc/board.webp
+그림위치: 왼쪽
+
+### 게임 보드
+
+1. 공터: 좀비가 처음 등장하는 판의 중심
+2. 길: 4칸으로 구성된 좀비가 이동하는 도로
+3. 은신처: 식량 토큰과 바리케이트, 성향 바를 놓을 플레이어 구역
+4. 성향 보드: 성향 토큰을 표기할 바
+
+### 말
+
+판에 세울 수 있는 좀비 말. 게임의 진행에 따라 옮겨가며 사용한다.
+
+### 바리케이트
+
+플레이어의 잔여 HP
+
+@@이미지
+그림: assets/images/lhdoc/piece-zombie.webp, assets/images/lhdoc/stand.webp, assets/images/lhdoc/barricade.webp
+비율: 원본
+설명: 말 · 지지대 · 바리케이트
+
+@@카드
+구역: 어둡게
+
+- 캐릭터 카드: 게임을 플레이할 때 플레이어가 사용하는 아바타. 캐릭터에 따라 초기 성향과 식량 보유량이 달라진다. 캐릭터마다 다른 속성을 적절히 이용하세요! 그들이 가진 배경 스토리로 게임에 이입해서 즐길 수 있습니다.
+- 행동(상황) 카드: 게임의 전체적인 진행을 결정하는 카드. 본인의 턴에 사용할 수 있다. 게임에서 승리하려면 전략적으로 사용합시다. 무심결 뽑은 카드 한 장이 게임의 판도를 바꿀 수 있을지도……
+- 위기 카드: 라운드가 시작될 때 한 장씩 오픈하는 카드. 카드에 적힌 이야기가 벌어집니다! 이 위기를 헤쳐 나가는 건 오로지 플레이어의 몫입니다.
+
+@@이미지
+그림: assets/images/lhdoc/card-character.webp, assets/images/lhdoc/card-action.webp, assets/images/lhdoc/card-crisis.webp
+비율: 원본
+설명: 캐릭터 카드 · 행동(상황) 카드 · 위기 카드
+
+@@좀비 아포칼립스 컨셉에 맞춘 그래픽
+그림: assets/images/lhdoc/creature.webp
+
+세계관을 잘 드러낼 수 있으며 한정된 시간 내에 완성할 수 있는 그림 스타일을 선택하여 논의한 바, ==게임 《다키스트 던전》을 위주로 참고==하기로 결정했다.
+
+《다키스트 던전》은 ==아메리칸 코믹스처럼 그림자가 지는 부분을 먹칠==하여 묵직한 분위기를 연출하거나, 선화로 거친 질감을 일부 묘사하는 등 채색의 효율을 높였다. 《다키스트 던전》과 같은 어두운 색감은 지양하고, 《60초》를 참고하여 이를 보완하기로 했다.
+
+외에도 데포르메는 《뱅!》처럼 ==반실사체를 사용하여 적당한 무게감==을 추구했다.
+
+@@기획서
+제목: Last Hideout **컨셉** 기획서
+`,shortVideos:[],images:[],documents:[{title:"Last Hideout 컨셉 기획서",src:"assets/documents/221218_기말발표자료_22기조사단.pdf"}]},
+  {id:"project-07",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
+  {id:"project-08",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
+  {id:"project-09",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
+  {id:"project-10",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
+  {id:"project-11",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]},
+  {id:"project-12",year:"연도 입력",title:"프로젝트 제목 입력",genre:"장르 입력",role:"내 역할 입력",summary:"간단 설명 입력",body:"",image:"",team:[{part:"기획",count:0},{part:"아트",count:0},{part:"프로그래밍",count:0}],period:"",position:"",gains:"",quote:"",problem:"",solution:{before:"",after:"",note:""},md:``,shortVideos:[],images:[],documents:[]}
 ]
 };
