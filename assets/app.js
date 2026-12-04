@@ -40,12 +40,38 @@ function plans(){
       if(a.k)return-1; if(b.k)return 1; return a.i-b.i;
     }).map(function(r){return r.x});
 }
-/* 분류 목록 — 적힌 차례대로, 겹치지 않게 */
+/* 한 기획서의 분류 — 쉼표로 여러 개를 적을 수 있다("전투, 캐릭터") */
+function planKindList(x){
+  return String((x&&x.kind)||'').split(',')
+    .map(function(k){return k.trim()}).filter(Boolean);
+}
+/* 메인 기획서 칸의 칩 — 작성 날짜를 12/04 꼴로 */
+function planDateChip(x){
+  var m=String((x&&x.date)||'').match(/(\d{4})[.\-\/](\d{1,2})[.\-\/](\d{1,2})/);
+  return m?('0'+m[2]).slice(-2)+'/'+('0'+m[3]).slice(-2):'';
+}
+/* 기획서 쪽 그림 경로 — src 가 assets/documents/plan/이름.pdf 면
+   쪽 그림은 assets/images/plan/이름/01.webp ... 이다.
+   tools/plan-pages.sh 가 그렇게 만든다 */
+function planPageSrc(x,n){
+  var m=String((x&&x.src)||'').match(/([^\/]+)\.pdf$/i);
+  if(!m)return'';
+  return'assets/images/plan/'+m[1]+'/'+('0'+n).slice(-2)+'.webp';
+}
+/* 분류 단추 목록 — data.js 의 planKindOrder 차례를 먼저 따르고,
+   거기 없는 분류는 기획서에 나온 차례대로 뒤에 붙인다 */
 function planKinds(){
-  var out=[],seen={};
+  var used={},out=[];
   plans().forEach(function(x){
-    var k=x.kind||'기타';
-    if(!seen[k]){seen[k]=1;out.push(k)}
+    planKindList(x).forEach(function(k){used[k]=1})
+  });
+  (d.planKindOrder||[]).forEach(function(k){
+    if(used[k]){out.push(k);delete used[k]}
+  });
+  plans().forEach(function(x){
+    planKindList(x).forEach(function(k){
+      if(used[k]){out.push(k);delete used[k]}
+    })
   });
   return out;
 }
@@ -306,7 +332,7 @@ function sheetTable(key){
   var ul=q('plan-list');if(!ul)return;
   ul.innerHTML=plans().slice(0,3).map(function(x){
     return'<li><a href="plan.html?id='+encodeURIComponent(x.id)+'">'
-      +'<span class="fx-news-chip">'+e(x.kind||'기획서')+'</span>'
+      +'<span class="fx-news-chip">'+e(planDateChip(x)||'기획서')+'</span>'
       +'<span class="fx-news-text"><b>'+e(x.game||'')+'</b>'
       +e(x.title?' — '+x.title:'')+'</span></a></li>';
   }).join('')||'<li class="fx-news-none">기획서를 추가해 주세요</li>';
@@ -323,14 +349,15 @@ function sheetTable(key){
       +'<div class="plan-card-cover">'
       +(x.cover?'<img src="'+e(x.cover)+'" alt="'+e((x.game||'')+' '+(x.title||''))+' 표지" loading="lazy">'
                :'<span class="plan-card-none">표지 추가 영역</span>')
-      +'<span class="plan-kind">'+e(x.kind||'기획서')+'</span></div>'
+      +'<span class="plan-kinds">'+planKindList(x).map(function(k){
+          return'<span class="plan-kind">'+e(k)+'</span>'}).join('')+'</span></div>'
       +'<div class="plan-card-meta"><span>'+e(x.game||'')+'</span>'
       +'<h2>'+e(x.title||'')+'</h2>'
       +'<p>'+e([x.date,x.ver,x.pages?x.pages+'쪽':''].filter(Boolean).join(' · '))+'</p>'
       +'</div></a>';
   }
   function draw(kind){
-    var rows=kind?list.filter(function(x){return(x.kind||'기타')===kind}):list;
+    var rows=kind?list.filter(function(x){return planKindList(x).indexOf(kind)>=0}):list;
     grid.innerHTML=rows.map(card).join('')
       ||'<p class="rs-empty">기획서를 추가해 주세요</p>';
   }
@@ -360,13 +387,23 @@ function sheetTable(key){
   var name=[x.game,x.title].filter(Boolean).join(' ');
   document.title=name+' | 김채연';
 
-  var meta=[['분류',x.kind],['작성 날짜',x.date],['버전',x.ver],['분량',x.pages?x.pages+'쪽':'']]
+  var meta=[['분류',planKindList(x).join(', ')],['작성 날짜',x.date],['버전',x.ver],['분량',x.pages?x.pages+'쪽':'']]
     .filter(function(r){return r[1]})
     .map(function(r){return'<dt>'+e(r[0])+'</dt><dd>'+e(r[1])+'</dd>'}).join('');
 
+  /* 쪽 그림을 한 장씩 보여 주고 좌우로 넘긴다.
+     PDF 를 그대로 띄우면(iframe) 스크롤로만 넘어가고 file:// 에서 막히기도 한다 */
   var src=String(x.src||''),
-      stage=src
-        ?'<iframe src="'+e(src)+'" title="'+e(name)+'" loading="lazy"></iframe>'
+      total=parseInt(x.pages,10)||0,
+      first=total?planPageSrc(x,1):'',
+      stage=first
+        ?'<div class="pv">'
+          +'<button type="button" class="pv-side pv-prev" data-dir="-1" aria-label="이전 쪽">'
+          +'<span class="pv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></span></button>'
+          +'<img class="pv-page" src="'+e(first)+'" alt="'+e(name)+' 1쪽">'
+          +'<button type="button" class="pv-side pv-next" data-dir="1" aria-label="다음 쪽">'
+          +'<span class="pv-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></span></button>'
+          +'</div>'
         :'<span class="plan-card-none">기획서 파일 추가 영역</span>';
 
   box.innerHTML='<a class="pj-back" href="plans.html" data-ico="back">기획서 목록</a>'
@@ -374,7 +411,14 @@ function sheetTable(key){
     +(x.game?'<p class="label">'+e(x.game)+'</p>':'')
     +'<h1>'+e(x.title||'')+'</h1></div></div>'
     +(meta?'<dl class="pj-meta plan-meta">'+meta+'</dl>':'')
-    +'<div class="doc-stage'+(src?'':' is-note')+'">'+stage+'</div>'
+    +'<div class="doc-stage plan-stage'+(first?'':' is-note')+'">'+stage+'</div>'
+    +(first?'<div class="pv-bar">'
+      +'<button type="button" class="arrow" data-dir="-1" aria-label="이전 쪽">'
+      +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>'
+      +'<span class="pv-num"><b>1</b> / '+total+'</span>'
+      +'<button type="button" class="arrow" data-dir="1" aria-label="다음 쪽">'
+      +'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>'
+      +'</div>':'')
     +(src?'<div class="doc-actions">'
       +'<a class="btn ghost" href="'+e(src)+'" target="_blank" rel="noopener" data-ico="doc">새 창으로 보기</a>'
       +'<a class="btn" href="'+e(src)+'" download data-ico="down">다운로드</a></div>':'')
@@ -385,6 +429,38 @@ function sheetTable(key){
         +'<span><b>'+e(r.game||'')+'</b>'+e(r.title?' — '+r.title:'')+'</span></a>';
     }).join('')+'</div></div>';
   paintIcons(box);
+
+  /* 쪽 넘기기 — 화살표 단추, 그림 좌우 절반 클릭, 키보드 좌우 */
+  if(first){
+    var img=box.querySelector('.pv-page'),
+        num=box.querySelector('.pv-num b'),
+        at=1;
+    var show=function(n){
+      if(n<1||n>total)return;
+      at=n;
+      img.src=planPageSrc(x,at);
+      img.alt=name+' '+at+'쪽';
+      if(num)num.textContent=at;
+      /* 다음·이전 쪽을 미리 받아 두면 넘길 때 깜빡이지 않는다 */
+      [at+1,at-1].forEach(function(k){
+        if(k>=1&&k<=total)(new Image()).src=planPageSrc(x,k);
+      });
+      var ps=box.querySelectorAll('.pv-prev,.arrow[data-dir="-1"]'),
+          ns=box.querySelectorAll('.pv-next,.arrow[data-dir="1"]'),i;
+      for(i=0;i<ps.length;i++)ps[i].disabled=(at<=1);
+      for(i=0;i<ns.length;i++)ns[i].disabled=(at>=total);
+    };
+    box.addEventListener('click',function(ev){
+      var b=ev.target.closest?ev.target.closest('[data-dir]'):null;
+      if(!b||b.disabled)return;
+      show(at+(parseInt(b.getAttribute('data-dir'),10)||1));
+    });
+    document.addEventListener('keydown',function(ev){
+      if(ev.key==='ArrowLeft')show(at-1);
+      else if(ev.key==='ArrowRight')show(at+1);
+    });
+    show(1);
+  }
 })();
 
 /* ================= 양식(블록) 호출 =================

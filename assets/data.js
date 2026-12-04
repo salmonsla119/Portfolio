@@ -90,26 +90,30 @@ resumeProjects:[
   {year:"2022",title:"Last Hideout",role:"기획, 아트 전반",detail:"대학 공모전 보드게임 실물 제작"}
 ],
 /* 기획서 — 기획서 페이지(plans.html)와 메인 "기획서" 칸에 쓰입니다.
-   분류(kind)별로 묶어 보여 주고, 날짜(date)가 늦은 것부터 앞에 나옵니다.
-   cover 는 표지(기획서 1쪽), src 는 PDF 원본입니다. */
+   분류(kind)는 그 기획서가 다루는 주제입니다. 쉼표로 여러 개를 적을 수 있고,
+   적은 분류마다 거르기 단추가 저절로 생깁니다.
+   날짜(date)가 늦은 것부터 앞에 나오고, cover 는 표지(기획서 1쪽), src 는 PDF 원본입니다. */
+
+/* 분류 단추가 놓이는 차례. 여기 없는 분류는 뒤에 붙습니다. */
+planKindOrder:["전투","캐릭터","시스템","컨텐츠","레벨","퀘스트"],
 plans:[
-  {id:"plan-01",game:"명일방주: 엔드필드",title:"와파린 전투 기획서",kind:"기획서",
+  {id:"plan-01",game:"명일방주: 엔드필드",title:"와파린 전투 기획서",kind:"전투, 캐릭터",
    ver:"Ver.03",date:"2026.12.03",pages:28,
    cover:"assets/images/plan/endfield-wafarin-combat-cover.webp",
    src:"assets/documents/plan/endfield-wafarin-combat.pdf"},
-  {id:"plan-02",game:"검은사막M",title:"컨텐츠 / 시스템 제안서",kind:"제안서",
+  {id:"plan-02",game:"검은사막M",title:"컨텐츠 / 시스템 제안서",kind:"컨텐츠, 시스템",
    ver:"Ver.02",date:"2026.11.27",pages:33,
    cover:"assets/images/plan/bdm-content-system-proposal-cover.webp",
    src:"assets/documents/plan/bdm-content-system-proposal.pdf"},
-  {id:"plan-03",game:"슬레이어 키우기",title:"컨텐츠 제안서",kind:"제안서",
+  {id:"plan-03",game:"슬레이어 키우기",title:"컨텐츠 제안서",kind:"컨텐츠",
    ver:"Ver.03",date:"2026.11.19",pages:28,
    cover:"assets/images/plan/slayer-content-proposal-cover.webp",
    src:"assets/documents/plan/slayer-content-proposal.pdf"},
-  {id:"plan-04",game:"파이널 판타지 14",title:"신규 지역 레벨/퀘스트 기획서",kind:"기획서",
+  {id:"plan-04",game:"파이널 판타지 14",title:"신규 지역 레벨/퀘스트 기획서",kind:"레벨, 퀘스트",
    ver:"Ver.01",date:"2026.11.12",pages:20,
    cover:"assets/images/plan/ff14-area-quest-plan-cover.webp",
    src:"assets/documents/plan/ff14-area-quest-plan.pdf"},
-  {id:"plan-05",game:"파이널 판타지 14",title:"신규 던전 레벨디자인 역기획서",kind:"역기획서",
+  {id:"plan-05",game:"파이널 판타지 14",title:"신규 던전 레벨디자인 역기획서",kind:"레벨",
    ver:"Ver.04",date:"2026.11.10",pages:22,
    cover:"assets/images/plan/ff14-dungeon-leveldesign-cover.webp",
    src:"assets/documents/plan/ff14-dungeon-leveldesign.pdf"}

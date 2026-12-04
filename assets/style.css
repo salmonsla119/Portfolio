@@ -796,18 +796,50 @@ a.rs-card:hover h3{color:var(--accent)}
 /* 표지는 쪽 전체가 한 장의 그림이므로 잘라 채운다 */
 .plan-card-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .plan-card-none{color:var(--dim);font-size:var(--fs-small)}
-/* 표지는 왼쪽에 제목, 오른쪽에 그림이다 — 칩은 제목을 가리지 않게 오른쪽 위에 둔다 */
-.plan-kind{position:absolute;right:10px;top:10px;z-index:1;padding:4px 10px;border-radius:999px;
+/* 표지는 왼쪽에 제목, 오른쪽에 그림이다 — 칩은 제목을 가리지 않게 오른쪽 위에 둔다.
+   분류를 여러 개 적으면 칩도 그만큼 나란히 붙는다 */
+.plan-kinds{position:absolute;right:10px;top:10px;z-index:1;
+  display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:calc(100% - 20px)}
+.plan-kind{padding:4px 10px;border-radius:999px;
   background:var(--accent);color:var(--accent-ink);
-  font-size:var(--fs-label);font-weight:700;letter-spacing:.04em}
+  font-size:var(--fs-label);font-weight:700;letter-spacing:.04em;white-space:nowrap}
 .plan-card-meta{padding:14px 16px 16px}
 .plan-card-meta span{color:var(--accent);font-size:var(--fs-label);letter-spacing:.06em}
 .plan-card-meta h2{margin:5px 0;font-size:var(--fs-lead);font-weight:800}
 .plan-card-meta p{color:var(--read);font-size:var(--fs-small)}
 .plan-card:hover{border-color:var(--accent);transform:translateY(-2px)}
 
-/* 상세 — 제목 + 메타 표 + PDF 뷰어 + 다른 기획서 줄 */
+/* 상세 — 제목 + 메타 표 + 쪽 뷰어 + 다른 기획서 줄 */
 .plan-meta{margin:0 0 clamp(16px,2vw,26px)}
+
+/* 쪽 뷰어 — 쪽 그림 한 장을 놓고 좌우로 넘긴다(스크롤 아님).
+   그림은 자르지 않고 칸이 그림에 맞춰진다 */
+.plan-stage{background:var(--screen)}
+.pv{position:relative;display:grid;place-items:center}
+.pv-page{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain}
+/* 그림 좌우 절반을 누르면 넘어간다. 누를 곳을 알 수 있게 화살표를 띄워 두고,
+   마우스를 올리면 또렷해진다(쪽을 보면서 스크롤 없이 넘기라고) */
+.pv-side{position:absolute;top:0;z-index:1;display:grid;align-items:center;
+  width:30%;height:100%;padding:0 18px;border:0;background:transparent;
+  cursor:pointer;-webkit-appearance:none;appearance:none}
+.pv-prev{left:0;justify-items:start}
+.pv-next{right:0;justify-items:end}
+.pv-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  background:rgba(27,31,36,.55);color:#fff;opacity:.45;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:opacity .15s ease,background .15s ease,color .15s ease}
+.pv-ico svg{display:block;width:50%;height:50%;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.pv-side:hover .pv-ico{opacity:1;background:var(--accent);color:var(--accent-ink)}
+.pv-side:disabled{cursor:default}
+.pv-side:disabled .pv-ico{opacity:0}
+/* 쪽 넘김 줄 — 메인 화살표와 같은 단추 */
+.pv-bar{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:14px}
+.pv-num{color:var(--read);font-size:var(--fs-small);letter-spacing:.06em;
+  font-variant-numeric:tabular-nums}
+.pv-num b{color:var(--accent);font-weight:800}
+.arrow:disabled{opacity:.3;cursor:default}
+.arrow:disabled:hover{border-color:var(--line-2);color:var(--text)}
 .plan-others{margin-top:clamp(28px,4vw,52px)}
 .plan-others h2{font-size:clamp(17px,1.8vw,21px);margin-bottom:14px}
 .plan-rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
