@@ -89,6 +89,31 @@ resumeProjects:[
   {year:"2024",title:"My Darkest Friend",role:"아트 전반",detail:"졸업 작품 게임 개발"},
   {year:"2022",title:"Last Hideout",role:"기획, 아트 전반",detail:"대학 공모전 보드게임 실물 제작"}
 ],
+/* 기획서 — 기획서 페이지(plans.html)와 메인 "기획서" 칸에 쓰입니다.
+   분류(kind)별로 묶어 보여 주고, 날짜(date)가 늦은 것부터 앞에 나옵니다.
+   cover 는 표지(기획서 1쪽), src 는 PDF 원본입니다. */
+plans:[
+  {id:"plan-01",game:"명일방주: 엔드필드",title:"와파린 전투 기획서",kind:"기획서",
+   ver:"Ver.03",date:"2026.12.03",pages:28,
+   cover:"assets/images/plan/endfield-wafarin-combat-cover.webp",
+   src:"assets/documents/plan/endfield-wafarin-combat.pdf"},
+  {id:"plan-02",game:"검은사막M",title:"컨텐츠 / 시스템 제안서",kind:"제안서",
+   ver:"Ver.02",date:"2026.11.27",pages:33,
+   cover:"assets/images/plan/bdm-content-system-proposal-cover.webp",
+   src:"assets/documents/plan/bdm-content-system-proposal.pdf"},
+  {id:"plan-03",game:"슬레이어 키우기",title:"컨텐츠 제안서",kind:"제안서",
+   ver:"Ver.03",date:"2026.11.19",pages:28,
+   cover:"assets/images/plan/slayer-content-proposal-cover.webp",
+   src:"assets/documents/plan/slayer-content-proposal.pdf"},
+  {id:"plan-04",game:"파이널 판타지 14",title:"신규 지역 레벨/퀘스트 기획서",kind:"기획서",
+   ver:"Ver.01",date:"2026.11.12",pages:20,
+   cover:"assets/images/plan/ff14-area-quest-plan-cover.webp",
+   src:"assets/documents/plan/ff14-area-quest-plan.pdf"},
+  {id:"plan-05",game:"파이널 판타지 14",title:"신규 던전 레벨디자인 역기획서",kind:"역기획서",
+   ver:"Ver.04",date:"2026.11.10",pages:22,
+   cover:"assets/images/plan/ff14-dungeon-leveldesign-cover.webp",
+   src:"assets/documents/plan/ff14-dungeon-leveldesign.pdf"}
+],
 /* 프로젝트 상세 페이지의 구성은 각 항목의 md 칸이 정합니다.
    비워 두면 기본 구성(포지션 → 소개 → 인용 → 문제 → 해결 → 기획서)으로 나옵니다.
    양식을 부르는 방법은 편집방법.md 의 "프로젝트 상세 — 양식 부르기"를 보세요. */

@@ -203,6 +203,12 @@ body.on-light{background:var(--bg)}
 .fx-news-text{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .fx-news-text b{color:var(--text);font-weight:800}
 .fx-news-list a:hover .fx-news-text b{color:var(--accent)}
+.fx-news-none{padding:9px 0;color:var(--dim);font-size:var(--fs-small);list-style:none}
+
+/* 기획서 (1285,648) — 최신 소식 아래, 한 칸 띄운 자리. 생김새는 최신 소식과 같다 */
+.fx-plans{left:1285px;top:648px;width:350px}
+.fx-plans .fx-news-title a{color:inherit}
+.fx-plans .fx-news-title a:hover{color:var(--accent)}
 .arrow{display:grid;place-items:center;width:25px;height:25px;padding:0;
   border:1px solid var(--line-2);border-radius:50%;background:transparent;
   cursor:pointer;color:var(--text);transition:border-color .15s ease,color .15s ease}
@@ -220,7 +226,8 @@ body.on-light{background:var(--bg)}
   transition:filter .15s ease,transform .15s ease}
 .fx-portrait:hover img{filter:brightness(1.06)}
 .fx-brush{left:1460px;top:487px;width:360px;height:auto}
-/* 초상화 곁 바로가기 상자 — 자기소개서(485,600) · 이력서(988,470), 둘 다 210 폭. 초상화를 옮기면 같이 옮길 것.
+/* 초상화 곁 바로가기 상자 — 자기소개서(485,600) · 기획서(485,690) · 이력서(988,470), 모두 210 폭.
+   초상화를 옮기면 같이 옮길 것.
    사진 위에서도 눈에 띄게 하늘색으로 채운다(아이콘 없음) */
 .fx-go{display:block;width:210px;padding:14px 0;text-align:center;border:0;border-radius:2px;
   background:var(--accent);color:var(--accent-ink);
@@ -229,6 +236,7 @@ body.on-light{background:var(--bg)}
 .fx-go:hover{background:#fff;color:var(--accent-ink)}
 .fx-go-cover{left:485px;top:600px}
 .fx-go-resume{left:988px;top:470px}
+.fx-go-plan{left:485px;top:690px}
 .fx-ground{left:0;top:862px;width:1905px;height:4px;background:var(--accent)}
 
 /* 도트 아이콘 — 칸마다 선을 두르면 형체가 뭉개지므로 stroke 를 끈다 */
@@ -260,7 +268,7 @@ body.on-light{background:var(--bg)}
   .fx-head .ico{width:42px;height:42px}
   .fx-head p{font-size:24px}
   .fx-go{width:auto;font-size:18px;padding:12px 18px}
-  .fx-news{width:100%}
+  .fx-news,.fx-plans{width:100%}
   .fx-screen{width:100%;height:auto;aspect-ratio:570/325;border-width:2px}
   .fx-rail{display:none}
   .fx-arrows{align-self:flex-end}
@@ -775,6 +783,44 @@ a.rs-card:hover h3{color:var(--accent)}
 .proj-card-meta h2{margin:5px 0;font-size:var(--fs-lead);font-weight:800}
 .proj-card-meta p{color:var(--read);font-size:var(--fs-body)}
 .proj-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* ========== 기획서 목록·상세 (plans.html / plan.html) ==========
+   표지(16:9)가 썸네일이다. 분류 단추 줄은 기획서 뷰어의 .doc-tab 을 그대로 쓴다. */
+.page{padding-block:clamp(28px,4vw,56px)}
+.plan-filter{margin:14px 0 18px}
+.plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.plan-card{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--box);transition:border-color .15s ease,transform .15s ease}
+.plan-card-cover{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--screen);
+  display:grid;place-items:center;border-bottom:1px solid var(--line)}
+/* 표지는 쪽 전체가 한 장의 그림이므로 잘라 채운다 */
+.plan-card-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plan-card-none{color:var(--dim);font-size:var(--fs-small)}
+/* 표지는 왼쪽에 제목, 오른쪽에 그림이다 — 칩은 제목을 가리지 않게 오른쪽 위에 둔다 */
+.plan-kind{position:absolute;right:10px;top:10px;z-index:1;padding:4px 10px;border-radius:999px;
+  background:var(--accent);color:var(--accent-ink);
+  font-size:var(--fs-label);font-weight:700;letter-spacing:.04em}
+.plan-card-meta{padding:14px 16px 16px}
+.plan-card-meta span{color:var(--accent);font-size:var(--fs-label);letter-spacing:.06em}
+.plan-card-meta h2{margin:5px 0;font-size:var(--fs-lead);font-weight:800}
+.plan-card-meta p{color:var(--read);font-size:var(--fs-small)}
+.plan-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+
+/* 상세 — 제목 + 메타 표 + PDF 뷰어 + 다른 기획서 줄 */
+.plan-meta{margin:0 0 clamp(16px,2vw,26px)}
+.plan-others{margin-top:clamp(28px,4vw,52px)}
+.plan-others h2{font-size:clamp(17px,1.8vw,21px);margin-bottom:14px}
+.plan-rail{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.plan-chip{flex:0 0 auto;width:min(248px,72vw);overflow:hidden;
+  border:1px solid var(--line);border-radius:var(--radius);background:var(--box);
+  transition:border-color .15s ease,color .15s ease}
+.plan-chip img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;
+  border-bottom:1px solid var(--line)}
+.plan-chip span{display:block;padding:10px 12px;color:var(--read);font-size:var(--fs-small);
+  line-height:1.35}
+.plan-chip span b{color:var(--text);font-weight:800}
+.plan-chip:hover{border-color:var(--accent)}
+.plan-chip:hover span b{color:var(--accent)}
 
 /* ========== 상세 기획서 뷰어 (프로젝트 페이지 아래) ========== */
 .docs{margin-top:0}
