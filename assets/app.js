@@ -257,6 +257,9 @@ function sheetTable(key){
 (function(){
   var stage=q('stage');if(!stage)return;
   var list=projects(),at=0,count=q('stage-count'),stageLink=q('stage-link');
+  /* 무대에 처음 띄울 프로젝트 — data.js 에 featured:true 를 적은 것부터.
+     없으면 최신 프로젝트(projects() 의 첫 번째). 화살표로 넘기는 건 그대로다 */
+  for(var fi=0;fi<list.length;fi++){if(list[fi].featured){at=fi;break}}
   function render(){
     var p=list[at];
     if(!p){stage.innerHTML='<div class="screen-empty">프로젝트를 추가해 주세요</div>';return}
